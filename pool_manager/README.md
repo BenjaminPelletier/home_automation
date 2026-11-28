@@ -2,6 +2,18 @@
 
 [Waveshare ESP32-S3](https://a.co/d/0ga62LVe) that controls the pump and measures the salt cell.
 
+## Usage
+
+### Pump
+
+The pump must be set to external control mode and armed to be controlled by pool manager.
+
+**To enter external control mode**: Press and hold the Start button for 10 seconds (external control LED will light)
+
+**To arm** (in external control mode): Press the Start button quickly to arm (light next to Start button will light)
+
+Reverse the process to stop external control.
+
 ## Pump connector
 
 ![Pump connector](./assets/pump-connector.svg)
