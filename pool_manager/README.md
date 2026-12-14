@@ -39,6 +39,9 @@ Each digital input accepts 0 or 5–30 V AC/DC. Feed it from pin 1 through a rel
 
 ## Salt cell
 
+![Cell plug](./assets/cell_plug.png)
+![Controller plug](./assets/controller_plug.png)
+
 ```
 Cell plug, looking at the contacts
 (cord hanging down)
@@ -52,18 +55,18 @@ Cell plug, looking at the contacts
          ↓ cord
 ```
 
-| Pin | OEM    | Breakout    | Control side   | Cell side            |
-|-----|--------|-------------|----------------|----------------------|
-| 1   | Black  | Right-red   | INA228 U1 VIN+ | INA228 U1 VIN-, VBUS |
-| 2   | White  | Left-brown  | INA228 U3 VIN+ | INA228 U3 VIN-, VBUS |
-| 3   | Black  | Right-green | INA228 U2 VIN+ | INA228 U2 VIN-, VBUS |
-| 4   | White  | Left-blue   | INA228 U4 VIN+ | INA228 U4 VIN-, VBUS |
+| Pin | OEM    | Breakout    | Pool manager | Control side   | Cell side      |
+|-----|--------|-------------|--------------|----------------|----------------|
+| 1   | Black  | Right-red   | Red          | INA228 U1 VIN+ | INA228 U1 VIN- |
+| 2   | White  | Left-brown  | Yellow       | INA228 U3 VIN+ | INA228 U3 VIN- |
+| 3   | Black  | Right-green | Green        | INA228 U2 VIN+ | INA228 U2 VIN- |
+| 4   | White  | Left-blue   | Blue         | INA228 U4 VIN+ | INA228 U4 VIN- |
 | 5   | Brown  | Right-white |
-| 6   | Red    | Left-white  |
+| 6   | Red    | Left-white  | White        |
 | 7   | Orange | Right-blue  |
 | 8   | Yellow | Left-green  |
 | 9   | Green  | Right-brown |
-| 10  | Blue   | Left-red    | INA228 ground  |
+| 10  | Blue   | Left-red    | Black        | INA228 ground  |
 
 | Chip | Address | A1      | A0      |
 |------|---------|---------|---------|
@@ -72,4 +75,15 @@ Cell plug, looking at the contacts
 | U3   | 0x44    | Bridged | Open    |
 | U4   | 0x45    | Bridged | Bridged |
 
-ESP32 connects to INA228s via I2C and power isolator.  Leave the INA228 VBUS jumper open; the Left‑red tap must be the only ground connection on the isolated side, and nothing else on that side may touch earth.
+ESP32 connects to INA228s via [I2C and power isolator](https://www.pololu.com/product/5393).  Solder the INA228 VBUS/V+ jumper closed.  The Left‑red tap must be the only ground connection on the isolated side, and nothing else on that side may touch earth.
+
+Use the Pico HAT expansion header on the ESP32-S3-Relay-6CH and the input connector on the Pololu 5393. Use the labels printed by the header pins. Waveshare's diagram shows the GND between IO9 and IO8 and the 3V3 between IO7 and IO6. [Waveshare header diagram](https://docs.waveshare.com/ESP32-S3-Relay-6CH#interface-introduction)
+
+With power off, set the Pololu output to 3.3 V by bridging VSEL to GND2 on the isolator. The Pololu pulls SDA1 and SCL1 up to its input supply, so use 3V3 for VCCIN. [Pololu 5393 wiring](https://www.pololu.com/product/5393)
+
+| Pin purpose    | Waveshare   | Connector pin | Wire color |
+|----------------|-------------|---------------|------------|
+| Ground (GND1)  | GND         | 1             | Black      |
+| Power (VCCIN)  | 3V3         | 2             | Red        |
+| I2C SDA (SDA1) | IO8 (GPIO8) | 3             | Blue       |
+| I2C SCL (SCL1) | IO9 (GPIO9) | 4             | Yellow     |
